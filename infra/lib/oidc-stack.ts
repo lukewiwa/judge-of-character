@@ -47,10 +47,13 @@ export class OidcStack extends Stack {
             "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
           },
           StringLike: {
-            "token.actions.githubusercontent.com:sub": githubBranches.map(
+            "token.actions.githubusercontent.com:sub": [
+              ...githubBranches.map(
               (branch) =>
                 `repo:${githubOrg}/${githubRepo}:ref:refs/heads/${branch}`
             ),
+              `repo:${githubOrg}/${githubRepo}:ref:refs/tags/v*`,
+            ],
           },
         },
         "sts:AssumeRoleWithWebIdentity"
